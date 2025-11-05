@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Nike/Adidas inspired color palette */
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card: #111111;
+  --card-foreground: #ffffff;
+  --popover: #111111;
+  --popover-foreground: #ffffff;
+  
+  /* Primary: Electric Blue (Nike inspired) */
+  --primary: #0066ff;
+  --primary-foreground: #ffffff;
+  
+  /* Secondary: Neon Green (Adidas inspired) */
+  --secondary: #00ff88;
+  --secondary-foreground: #000000;
+  
+  /* Accent: Bright Orange (Energy) */
+  --accent: #ff6600;
+  --accent-foreground: #ffffff;
+  
+  /* Muted colors */
+  --muted: #1a1a1a;
+  --muted-foreground: #888888;
+  --destructive: #ff3333;
+  --destructive-foreground: #ffffff;
+  --border: #222222;
+  --input: #1a1a1a;
+  --ring: #0066ff;
+  
+  /* Chart colors */
+  --chart-1: #0066ff;
+  --chart-2: #00ff88;
+  --chart-3: #ff6600;
+  --chart-4: #ff0066;
+  --chart-5: #8800ff;
+  
+  --radius: 0.75rem;
+}
+
+/* Light theme */
+.light {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  
+  /* Primary: Electric Blue */
+  --primary: #0066ff;
+  --primary-foreground: #ffffff;
+  
+  /* Secondary: Neon Green */
+  --secondary: #00ff88;
+  --secondary-foreground: #000000;
+  
+  /* Accent: Bright Orange */
+  --accent: #ff6600;
+  --accent-foreground: #ffffff;
+  
+  /* Muted colors */
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #f1f5f9;
+  --ring: #0066ff;
+  
+  /* Chart colors */
+  --chart-1: #0066ff;
+  --chart-2: #00ff88;
+  --chart-3: #ff6600;
+  --chart-4: #ff0066;
+  --chart-5: #8800ff;
+}
+
+/* Dark theme */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card: #111111;
+  --card-foreground: #ffffff;
+  --popover: #111111;
+  --popover-foreground: #ffffff;
+  
+  /* Primary: Electric Blue */
+  --primary: #0066ff;
+  --primary-foreground: #ffffff;
+  
+  /* Secondary: Neon Green */
+  --secondary: #00ff88;
+  --secondary-foreground: #000000;
+  
+  /* Accent: Bright Orange */
+  --accent: #ff6600;
+  --accent-foreground: #ffffff;
+  
+  /* Muted colors */
+  --muted: #1a1a1a;
+  --muted-foreground: #888888;
+  --destructive: #ff3333;
+  --destructive-foreground: #ffffff;
+  --border: #222222;
+  --input: #1a1a1a;
+  --ring: #0066ff;
+  
+  /* Chart colors */
+  --chart-1: #0066ff;
+  --chart-2: #00ff88;
+  --chart-3: #ff6600;
+  --chart-4: #ff0066;
+  --chart-5: #8800ff;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* Dark theme background */
+  .dark body {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+  }
+
+  /* Light theme background */
+  .light body {
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f8fafc 100%);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* Sport-inspired glassmorphism */
+  .sport-glass {
+    background-color: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+  }
+  
+  /* Nike-style gradients */
+  .gradient-primary {
+    background: linear-gradient(135deg, #0066ff 0%, #0044cc 100%);
+  }
+  
+  .gradient-secondary {
+    background: linear-gradient(135deg, #00ff88 0%, #00cc66 100%);
+  }
+  
+  .gradient-accent {
+    background: linear-gradient(135deg, #ff6600 0%, #cc4400 100%);
+  }
+  
+  .gradient-text {
+    background: linear-gradient(90deg, #0066ff 0%, #00ff88 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Energy glow effects */
+  .energy-glow {
+    box-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+  }
+  
+  .energy-glow-green {
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+  }
+  
+  .energy-glow-orange {
+    box-shadow: 0 0 20px rgba(255, 102, 0, 0.3);
+  }
+  
+  /* Sport animations */
+  .hover-lift {
+    transition: all 0.3s ease-out;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+  
+  .pulse-energy {
+    animation: pulse-energy 2s infinite;
+  }
+  
+  @keyframes pulse-energy {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(0, 102, 255, 0.6);
+    }
+  }
+  
+  /* Running-inspired backgrounds */
+  .running-bg {
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(0, 102, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(255, 102, 0, 0.05) 0%, transparent 50%);
+  }
+  
+  /* Card styles */
+  .sport-card {
+    background-color: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease-out;
+  }
+  
+  .sport-card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Button styles */
+  .btn-primary {
+    background: linear-gradient(135deg, #0066ff 0%, #0044cc 100%);
+    color: white;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+  }
+  
+  .btn-primary:hover {
+    transform: scale(1.05);
+  }
+  
+  .btn-secondary {
+    background: linear-gradient(135deg, #00ff88 0%, #00cc66 100%);
+    color: black;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+  }
+  
+  .btn-secondary:hover {
+    transform: scale(1.05);
+  }
+  
+  .btn-accent {
+    background: linear-gradient(135deg, #ff6600 0%, #cc4400 100%);
+    color: white;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 102, 0, 0.3);
+  }
+  
+  .btn-accent:hover {
+    transform: scale(1.05);
+  }
+  
+  /* Input styles */
+  .sport-input {
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: white;
+    transition: all 0.3s ease;
+  }
+  
+  .sport-input::placeholder {
+    color: #9ca3af;
+  }
+  
+  .sport-input:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 102, 255, 0.2);
+  }
+  
+  /* Progress bars */
+  .progress-bar {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    transition: all 0.5s ease-out;
+    background: linear-gradient(90deg, #0066ff 0%, #00ff88 100%);
+  }
+  
+  /* Stats display */
+  .stat-number {
+    font-size: 2.25rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #0066ff 0%, #00ff88 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Navigation */
+  .nav-link {
+    color: #d1d5db;
+    transition: color 0.3s ease;
+    font-weight: 500;
+  }
+  
+  .nav-link:hover {
+    color: white;
+  }
+  
+  .nav-link.active {
+    color: var(--primary);
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
